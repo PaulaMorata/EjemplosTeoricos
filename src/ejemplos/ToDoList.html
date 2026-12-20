@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Mi To-do list</title>
+	<script>
+    function agregar() {
+      const input = document.getElementById("tarea");
+      if (!input.value) return;
+
+      const li = document.createElement("li");
+      li.textContent = input.value;
+      li.onclick = () => li.remove(); // Al hacer clic se borra
+
+      document.getElementById("lista").appendChild(li);
+      input.value = "";
+    }
+ 	</script>
+</head>
+<body>
+	<input id="tarea" placeholder="Nueva tarea">
+	<input type="submit" value="submit" onclick="agregar()">
+	<ul id="lista"></ul>
+	
+</body>
+</html>
